@@ -1,0 +1,240 @@
+@import url(https://db.onlinewebfonts.com/c/226f58ab113a6d821def90a7d6dc2427?family=GT+Pressura+Mono+Regular+Regular);
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "GT Pressura Mono Regular Regular", sans-serif;
+  overflow-x: hidden;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 21px;
+  letter-spacing: 0.1rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 24px 40px;
+  z-index: 999;
+  background: white;
+}
+
+.right,
+.left {
+  width: 35%;
+  display: flex;
+  justify-content: space-between;
+}
+
+#menuBtn,
+.connect {
+  cursor: pointer;
+}
+
+.fixed-menu {
+  height: 100vh;
+  width: 100%;
+  position: fixed;
+  background: crimson;
+  z-index: 990;
+  top: -110%;
+  transition: top ease 0.5s;
+}
+
+.hero {
+  margin-top: 100px;
+  font-family: sans-serif;
+  font-weight: 800;
+  font-size: 180px;
+  line-height: 1;
+  text-align: center;
+}
+
+.cursor-box {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  transition: transform 0.1s ease-out;
+}
+
+.pointer {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: blue;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none; /* Critical fix to prevent mouse glitches */
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  transition: width 0.2s ease, height 0.2s ease, background 0.2s ease, border-radius 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.videoshell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0;
+}
+
+.hero-text {
+  font-size: 48px;
+  font-weight: bold;
+  text-align: center;
+  padding: 100px 20px;
+  line-height: 1.4;
+}
+
+/* Container setup */
+.hover-trigger {
+  position: relative;
+  display: inline-block;
+  text-decoration: underline;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.image-stack {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Initial state: elevated above viewport, hidden */
+.stack-card {
+  position: absolute;
+  width: 200px;
+  height: 150px;
+  object-fit: cover;
+  opacity: 0;
+  transform: translate(-50%, -200px) scale(1.1) rotate(-15deg);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+}
+
+/* Dropped state: aligned and visible */
+.stack-card.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1) rotate(var(--rotation, 0deg));
+}
+.mid-Line {
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.mid-Line .line1 {
+  font-size: 18px;
+  font-weight: bold;
+  font-family: GT Pressura Mono Regular Regular;
+  text-align: center;
+  /* padding: 100px 20px; */
+}
+.mid-Line .line2 {
+  font-size: 48px;
+  font-weight: bold;
+  font-family: GT Pressura Mono Regular Regular;
+  text-align: center;
+  /* padding: 100px 20px; */
+
+}
+
+.new {
+  width: 100vw;
+  height: 100vh;
+  background-color: crimson;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.box1,
+.box2 {
+  width: 400px;
+  height: 400px;
+  background: white;
+  border: 2px solid black;
+}
+
+/* Container Layout */
+.hero-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* background-color: #000; */
+}
+
+/* Background Video Styling */
+.video-backgrounds {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  /* width: ; */
+  height: 100%;
+  z-index: 1;
+}
+
+.bg-video {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.bg-video.active {
+  opacity: 1;
+}
+
+/* Text List Styling */
+.services-list {
+  position: relative;
+  z-index: 2;
+  list-style: none;
+  padding: 0;
+  text-align: center;
+}
+
+.service-item {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #0d0d0d;
+  cursor: pointer;
+  margin: 15px 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Dimming effect: lower opacity for non-active items */
+.services-list.has-active .service-item {
+  opacity: 0.2;
+}
+
+.services-list.has-active .service-item.active {
+  opacity: 1;
+}

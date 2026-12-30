@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - FMS</title>
+  <link rel="stylesheet" href="/assets/media/index.css">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-box">
+      <h1>File Management System</h1>
+      <p class="muted"><%= mode === "signup" ? "Create your account" : "Login to your account" %></p>
+
+      <% if (error) { %>
+        <p class="alert"><%= error %></p>
+      <% } %>
+
+      <% if (mode === "signup") { %>
+        <form action="/auth/signup" method="POST" enctype="multipart/form-data">
+          <label>Name</label>
+          <input type="text" name="name" placeholder="Your name" required>
+
+          <label>Email</label>
+          <input type="email" name="email" placeholder="you@example.com" required>
+
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Password" required>
+
+          <label>Profile Picture</label>
+          <input type="file" name="dp" accept="image/*">
+
+          <button type="submit">Sign Up</button>
+        </form>
+
+        <p class="small-text">Already have an account? <a href="/auth/login">Login</a></p>
+      <% } else { %>
+        <form action="/auth/login" method="POST">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="you@example.com" required>
+
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Password" required>
+
+          <button type="submit">Login</button>
+        </form>
+
+        <p class="small-text">New user? <a href="/auth/signup">Create account</a></p>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

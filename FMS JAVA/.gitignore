@@ -1,0 +1,4 @@
+out/
+storage/*
+!storage/.gitkeep
+.DS_Store

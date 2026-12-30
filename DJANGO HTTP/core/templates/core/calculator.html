@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Django HTTP Calculator</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      background: #f4f7f8;
+      color: #18322c;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+
+    main {
+      width: min(92vw, 34rem);
+      padding: 2rem;
+      border-radius: 1rem;
+      background: white;
+      box-shadow: 0 1rem 3rem #18322c18;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    .inputs, .operations {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .inputs label {
+      flex: 1;
+    }
+
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      margin-top: 0.35rem;
+      padding: 0.7rem;
+      border: 1px solid #a9bbb5;
+      border-radius: 0.4rem;
+      font: inherit;
+    }
+
+    .operations {
+      margin-top: 1rem;
+    }
+
+    button {
+      flex: 1;
+      padding: 0.7rem;
+      border: 0;
+      border-radius: 0.4rem;
+      background: #176b52;
+      color: white;
+      font: inherit;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #10533f;
+    }
+
+    #result {
+      min-height: 1.5rem;
+      font-size: 1.2rem;
+      font-weight: 650;
+    }
+
+    #error {
+      color: #a32121;
+    }
+
+    code {
+      display: block;
+      overflow-wrap: anywhere;
+      padding: 0.75rem;
+      border-radius: 0.4rem;
+      background: #f0f4f2;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>HTTP Calculator</h1>
+    <p>Choose two numbers and an operation. Each calculation calls a Django JSON endpoint.</p>
+    <form id="calculator-form">
+      <div class="inputs">
+        <label for="number-a">First number (a)
+          <input id="number-a" name="a" type="number" step="any" required>
+        </label>
+        <label for="number-b">Second number (b)
+          <input id="number-b" name="b" type="number" step="any" required>
+        </label>
+      </div>
+      <div class="operations" aria-label="Calculator operations">
+        <button type="button" data-operation="add" aria-label="Add">+</button>
+        <button type="button" data-operation="sub" aria-label="Subtract">−</button>
+        <button type="button" data-operation="mul" aria-label="Multiply">×</button>
+        <button type="button" data-operation="div" aria-label="Divide">÷</button>
+      </div>
+    </form>
+    <section aria-live="polite" aria-atomic="true">
+      <h2>Result</h2>
+      <p id="result">Enter two numbers and select an operation.</p>
+      <p id="error" role="alert"></p>
+      <h2>Request URL</h2>
+      <code id="request-url">No request yet</code>
+    </section>
+  </main>
+  <script>
+    const endpoints = {
+      add: "{% url 'core:add' %}",
+      sub: "{% url 'core:sub' %}",
+      mul: "{% url 'core:mul' %}",
+      div: "{% url 'core:div' %}"
+    };
+    const form = document.getElementById("calculator-form");
+    const inputA = document.getElementById("number-a");
+    const inputB = document.getElementById("number-b");
+    const result = document.getElementById("result");
+    const error = document.getElementById("error");
+    const requestUrl = document.getElementById("request-url");
+
+    async function calculate(operation) {
+      if (!form.reportValidity()) return;
+
+      const url = new URL(endpoints[operation], window.location.origin);
+      url.searchParams.set("a", inputA.value);
+      url.searchParams.set("b", inputB.value);
+      requestUrl.textContent = url.href;
+      result.textContent = "Calculating…";
+      error.textContent = "";
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Calculation failed");
+        result.textContent = `${data.a} ${operation} ${data.b} = ${data.result}`;
+      } catch (exception) {
+        result.textContent = "";
+        error.textContent = exception.message;
+      }
+    }
+
+    form.querySelectorAll("[data-operation]").forEach((button) => {
+      button.addEventListener("click", () => calculate(button.dataset.operation));
+    });
+  </script>
+</body>
+</html>

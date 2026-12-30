@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - FMS</title>
+  <link rel="stylesheet" href="/assets/media/index.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>FMS</strong>
+      <span>File Management System</span>
+    </div>
+
+    <div class="user-area">
+      <% if (user.dp) { %>
+        <img src="<%= user.dp %>" alt="<%= user.name %>" class="avatar">
+      <% } %>
+      <span><%= user.name %></span>
+      <form action="/auth/logout" method="POST">
+        <button type="submit" class="light-button">Logout</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="upload-area">
+      <div>
+        <h1>My Files</h1>
+        <p class="muted">Upload, download, rename and delete your files.</p>
+      </div>
+
+      <% if (message) { %>
+        <p class="success"><%= message %></p>
+      <% } %>
+
+      <form action="/file/upload" method="POST" enctype="multipart/form-data" class="upload-form">
+        <input type="text" name="displayName" placeholder="Optional display name">
+        <input type="file" name="myFile" required>
+        <button type="submit">Upload</button>
+      </form>
+    </section>
+
+    <section class="file-section">
+      <% if (files.length === 0) { %>
+        <div class="empty-box">
+          <h2>No files yet</h2>
+          <p class="muted">Upload your first file from the form above.</p>
+        </div>
+      <% } else { %>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Size</th>
+                <th>Uploaded</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% files.forEach(function(file) { %>
+                <tr>
+                  <td>
+                    <form action="/file/rename/<%= file.id %>" method="POST" class="rename-form">
+                      <input type="text" name="displayName" value="<%= file.displayName %>" required>
+                      <button type="submit" class="light-button">Save</button>
+                    </form>
+                    <span class="muted tiny"><%= file.originalName %></span>
+                  </td>
+                  <td><%= file.mimetype %></td>
+                  <td><%= file.sizeText %></td>
+                  <td><%= new Date(file.uploadedAt).toLocaleString() %></td>
+                  <td class="actions">
+                    <a href="/file/download/<%= file.id %>" class="button-link">Download</a>
+                    <form action="/file/delete/<%= file.id %>" method="POST" data-delete-form>
+                      <button type="submit" class="danger-button">Delete</button>
+                    </form>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+  </main>
+
+  <script src="/assets/media/index.js"></script>
+</body>
+</html>
